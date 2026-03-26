@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wepice VIP Slot</title>
+    <style>
+        body { 
+            background-color: #1a1b26; 
+            color: #c0caf5; 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .slot-machine {
+            background: linear-gradient(145deg, #24283b, #1a1b26);
+            padding: 30px;
+            border-radius: 25px;
+            border: 4px solid #7aa2f7;
+            box-shadow: 0 0 30px rgba(122, 162, 247, 0.3);
+            text-align: center;
+        }
+
+        .reels {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .reel {
+            background: #2f3549;
+            width: 80px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border-radius: 10px;
+            border: 2px solid #414868;
+        }
+
+        .balance-box {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #bb9af7;
+        }
+
+        .spin-btn {
+            background: linear-gradient(to bottom, #7aa2f7, #565f89);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #3d59a1;
+            transition: 0.1s;
+        }
+
+        .spin-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #3d59a1;
+        }
+
+        /* แจ้งเตือนตอนแตก */
+        #jackpot-alert {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: #ff9e64;
+            padding: 50px;
+            border-radius: 20px;
+            border: 5px solid #ff9e64;
+            font-size: 3rem;
+            font-weight: bold;
+            z-index: 100;
+            animation: blink 0.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slot-machine">
+        <h1 style="color: #7aa2f7; margin-top: 0;">Wepice VIP</h1>
+        <div class="balance-box">
+            Balance: <span id="balance">50,000</span> KIP
+        </div>
+
+        <div class="reels">
+            <div class="reel" id="reel1">7</div>
+            <div class="reel" id="reel2">7</div>
+            <div class="reel" id="reel3">7</div>
+        </div>
+
+        <button class="spin-btn" onclick="spin()">SPIN</button>
+    </div>
+
+    <div id="jackpot-alert">BIG WIN!!<br>+5,000,000</div>
+
+    <script>
+        let balance = 1500;
+        let spinCount = 0;
+        const symbols = ['🍒', '🍋', '💎', '7', '🍀'];
+
+        function spin() {
+            if (balance < 100) {
+                alert("Out of money!");
+                return;
+            }
+
+            balance -= 100;
+            spinCount++;
+            document.getElementById('balance').innerText = balance.toLocaleString();
+
+            const r1 = document.getElementById('reel1');
+            const r2 = document.getElementById('reel2');
+            const r3 = document.getElementById('reel3');
+
+            // สุ่มแบบปลอมๆ
+            let res1, res2, res3;
+
+            if (spinCount === 5) { 
+                // รอบที่ 5 บังคับแตก 777!
+                res1 = '7'; res2 = '7'; res3 = '7';
+                setTimeout(() => {
+                    balance += 5000000;
+                    document.getElementById('balance').innerText = balance.toLocaleString();
+                    document.getElementById('jackpot-alert').style.display = 'block';
+                    
+                    // ปิดแจ้งเตือนหลัง 3 วินาที
+                    setTimeout(() => {
+                        document.getElementById('jackpot-alert').style.display = 'none';
+                    }, 3000);
+                }, 1000);
+            } else {
+                // รอบอื่นๆ สุ่มมั่วๆ ไปก่อน
+                res1 = symbols[Math.floor(Math.random() * symbols.length)];
+                res2 = symbols[Math.floor(Math.random() * symbols.length)];
+                res3 = symbols[Math.floor(Math.random() * symbols.length)];
+            }
+
+            // ใส่เอฟเฟกต์การหมุน (แบบง่าย)
+            r1.innerText = "⏳"; r2.innerText = "⏳"; r3.innerText = "⏳";
+
+            setTimeout(() => {
+                r1.innerText = res1;
+                r2.innerText = res2;
+                r3.innerText = res3;
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
